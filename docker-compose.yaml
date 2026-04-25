@@ -2,29 +2,29 @@
 #                          Generated on phpdocker.io                          #
 ###############################################################################
 services:
-    postgres:
-        image: 'postgres:16-alpine'
-        working_dir: /etc/apps
-        volumes:
-            - '.:/etc/apps'
-        env_file:
-            - ./.env
-        ports:
-            - '1326:5432'
+  postgres:
+    image: "postgres:16-alpine"
+    working_dir: /etc/apps
+    volumes:
+      - ".:/etc/apps"
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
 
-    webserver:
-        image: 'nginx:alpine'
-        working_dir: /etc/apps
-        volumes:
-            - '.:/etc/apps'
-            - './docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf'
-        ports:
-            - '1322:80'
+  webserver:
+    image: "nginx:alpine"
+    working_dir: /etc/apps
+    volumes:
+      - ".:/etc/apps"
+      - "./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf"
+    ports:
+      - "1322:80"
 
-    php-fpm:
-        build: docker/php-fpm
-        working_dir: /etc/apps
-        volumes:
-            - '.:/etc/apps'
-            - './docker/php-fpm/php-ini-overrides.ini:/etc/php/8.5/fpm/conf.d/99-overrides.ini'
-            - './docker/php-fpm/php-ini-overrides.ini:/etc/php/8.5/cli/conf.d/99-overrides.ini'
+  php-fpm:
+    build: docker/php-fpm
+    working_dir: /etc/apps
+    volumes:
+      - ".:/etc/apps"
+      - "./docker/php-fpm/php-ini-overrides.ini:/etc/php/8.5/fpm/conf.d/99-overrides.ini"
+      - "./docker/php-fpm/php-ini-overrides.ini:/etc/php/8.5/cli/conf.d/99-overrides.ini"
