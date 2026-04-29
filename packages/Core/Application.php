@@ -64,6 +64,7 @@ class Application
         }
 
         http_response_code(404);
+        echo config()->get('view.404_page', 'NOT FOUND.');
     }
 
     public function root(): string
