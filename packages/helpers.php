@@ -1,13 +1,13 @@
 <?php
 
 use Matusalem\Packages\Container\Container;
+use Matusalem\Packages\Core\Application;
+use Matusalem\Packages\Core\Config;
 use Matusalem\Packages\View\View;
 
 if (! function_exists('app')) {
-    /**
-     * @return Matusalem\Packages\Core\Application
-     */
-    function app()
+
+    function app(): Application
     {
         return Container::resolve('app');
     }
@@ -15,7 +15,8 @@ if (! function_exists('app')) {
 
 if (! function_exists('config')) {
 
-    function config()
+
+    function config(): Config
     {
         return Container::resolve('config');
     }
