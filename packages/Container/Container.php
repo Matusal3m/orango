@@ -63,6 +63,19 @@ class Container
         throw new Exception("Cannot resolve {$key}");
     }
 
+    public static function resolveAndRegister(string $key, mixed $concrete, bool $singleton = true): mixed
+    {
+        if (! isset(self::$registers[$key])) {
+            $singleton ?
+                self::singleton($key, $concrete) :
+                self::factory($key, $concrete);
+        }
+
+        $resolved = self::resolve($key);
+
+        return $resolved;
+    }
+
     /**
      * @param Closure $closure
      * @param array<int,mixed> $bindings
