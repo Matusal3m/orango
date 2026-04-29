@@ -16,7 +16,7 @@ class Path
             return new static($value);
         }
 
-        $result = preg_replace('.', '/', $value);
+        $result = preg_replace('/\./', '/', $value);
 
         if (is_null($result)) {
             throw new \Exception('A error occured manipulating dot value to path value');
