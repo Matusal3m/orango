@@ -17,7 +17,7 @@ class DefaultViewRenderDriver implements ViewRenderDriver
             }
         }
 
-        return 'Not found.';
+        throw new \Exception("The template was not found", 1);
     }
 }
 
