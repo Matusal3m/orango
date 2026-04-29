@@ -1,10 +1,11 @@
 <?php
 
-use Matusalem\Packages\View\DefaultViewRenderDriver;
+use Matusalem\Packages\View\PlatesViewRenderDriver;
 
 return [
-    'driver' => DefaultViewRenderDriver::class,
+    'driver' => PlatesViewRenderDriver::class,
     'root' => 'client/views',
-    'extensions' => ['.html', '.php']
+    'extensions' => ['.html', '.php'],
+    '404_page' => fs()->root('client/views/404_page.html'),
 ];
 
