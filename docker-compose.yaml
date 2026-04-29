@@ -22,7 +22,7 @@ services:
       - "1322:80"
 
   php-fpm:
-    build: docker/php-fpm
+    build: .docker/php-fpm
     working_dir: /etc/apps
     volumes:
       - ".:/etc/apps"
