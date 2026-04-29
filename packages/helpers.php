@@ -3,6 +3,7 @@
 use Matusalem\Packages\Container\Container;
 use Matusalem\Packages\Core\Application;
 use Matusalem\Packages\Core\Config;
+use Matusalem\Packages\Support\FileSystem;
 use Matusalem\Packages\View\View;
 
 if (! function_exists('app')) {
@@ -41,3 +42,10 @@ if (! function_exists('dd')) {
     }
 }
 
+if (! function_exists('fs')) {
+
+    function fs(): FileSystem
+    {
+        return Container::resolve('file_system');
+    }
+}
