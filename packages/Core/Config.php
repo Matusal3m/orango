@@ -8,19 +8,10 @@ class Config
 {
     private array $configCache;
 
-    /**
-     * @param array<string> $files
-     */
-    public function __construct(
-        string $configRoot,
-    ) {
-        $config = $this->loadConfigs($configRoot);
-        $this->configCache = $config;
-    }
+    private bool $hasLoadedConfigs = false;
 
-    /**
-     * @param array<int,mixed> $files
-     */
+    public function __construct(private string $configRoot) {}
+
     private function loadConfigs(string $configRoot): array
     {
         $config = [];
@@ -37,6 +28,8 @@ class Config
 
     public function get(string $key, mixed $default = null): mixed
     {
+        $this->ensureConfigLoad();
+
         $value = Arr::get($this->configCache, $key, $default);
 
         if ($value instanceof \Closure) {
@@ -46,5 +39,12 @@ class Config
         return $value;
     }
 
+    private function ensureConfigLoad(): void
+    {
+        if ($this->hasLoadedConfigs) return;
+
+        $config = $this->loadConfigs($this->configRoot);
+        $this->configCache = $config;
+    }
 }
 
