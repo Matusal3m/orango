@@ -1,9 +1,9 @@
 {
-  "name": "matusalem/my-place",
+  "name": "matusalem/orango",
   "type": "project",
   "autoload": {
     "psr-4": {
-      "Matusalem\\MyPlace\\": "app/",
+      "Matusalem\\Orango\\": "app/",
       "Matusalem\\Packages\\": "packages/"
     },
     "files": [

@@ -1,6 +1,6 @@
 <?php
 
-namespace Matusalem\MyPlace\Controllers;
+namespace Matusalem\Orango\Controllers;
 
 use Matusalem\Packages\View\View;
 
