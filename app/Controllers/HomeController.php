@@ -8,6 +8,6 @@ class HomeController
 {
     public function sendHi(): View
     {
-        return view('index');
+        return view('home');
     }
 }
