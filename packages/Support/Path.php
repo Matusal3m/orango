@@ -25,7 +25,7 @@ class Path
         return new static($result);
     }
 
-    private function isValidDotValue(string $value): bool
+    private static function isValidDotValue(string $value): bool
     {
         $hasInvalidChars = preg_match('/[^a-zA-Z0-9.\-_]/', $value); // only accept letters, number and these special chars: . - _
         $isEmpty = empty($value);
