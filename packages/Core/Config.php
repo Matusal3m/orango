@@ -2,7 +2,6 @@
 
 namespace Matusalem\Packages\Core;
 
-use DirectoryIterator;
 use Matusalem\Packages\Support\Arr;
 
 class Config
@@ -26,7 +25,7 @@ class Config
     {
         $config = [];
 
-        foreach (new DirectoryIterator($configRoot) as $file) {
+        foreach (new \DirectoryIterator($configRoot) as $file) {
             if (! $file->isFile()) continue;
 
             $configName = str_replace('.php', '', $file->getFilename());
@@ -38,7 +37,13 @@ class Config
 
     public function get(string $key, mixed $default = null): mixed
     {
-        return Arr::get($this->configCache, $key, $default);
+        $value = Arr::get($this->configCache, $key, $default);
+
+        if ($value instanceof \Closure) {
+            return $value();
+        }
+
+        return $value;
     }
 
 }
