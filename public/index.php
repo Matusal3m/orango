@@ -1,9 +1,9 @@
 <?php
 
-use Matusalem\MyPlace\Controllers\HomeController;
+use Matusalem\Packages\Http\Request\Request;
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$controller = new HomeController();
+require_once __DIR__ . '/../bootstrap/bootstrap.php';
 
-echo $controller->sendHi();
+app()->handleRequest(Request::capture());

@@ -4,8 +4,8 @@ namespace Matusalem\MyPlace\Controllers;
 
 class HomeController
 {
-    public function sendHi(): string
+    public function sendHi()
     {
-        return 'hi my friend';
+        return view('index');
     }
 }

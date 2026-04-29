@@ -4,7 +4,6 @@ namespace Matusalem\Packages\Http\Request;
 
 use Matusalem\Packages\Container\Container;
 use Matusalem\Packages\Http\Contracts\RequestHandler;
-use ReflectionFunction;
 
 class CallableRequestHandler implements RequestHandler
 {
@@ -20,15 +19,9 @@ class CallableRequestHandler implements RequestHandler
 
     public function use(Request $request): void
     {
-        $closureReturnType = new ReflectionFunction($this->handler)->getReturnType();
+        $result = Container::resolveClosure($this->handler, $request->all());
 
-        if ($closureReturnType->__toString() === 'void') {
-            Container::resolveClosure($this->handler, $request->all());
-            return;
-        }
-
-        // the output needs to be treated.
-        echo Container::resolveClosure($this->handler, $request->all());
+        if ($result) echo $result;
     }
 }
 

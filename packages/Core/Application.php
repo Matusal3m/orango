@@ -8,19 +8,33 @@ use Matusalem\Packages\Http\Router\Router;
 
 class Application
 {
-    private function __construct()
-    {
-    }
+    private static bool $initialized = false;
+
+    private static bool $handled = false;
+
+    private function __construct() {}
 
     public static function create(string $web): static
     {
+        if (self::$initialized) {
+            throw new \DomainException('Cannot create application twice.');
+        }
+
         require_once $web;
+
+        self::$initialized = true;
 
         return new static();
     }
 
     public function handleRequest(Request $request): void
     {
+        if (self::$handled) {
+            throw new \DomainException('Cannot handle multiple requests.');
+        }
+
+        self::$handled = true;
+
         $routes = Router::routes();
 
         $path = $request->path();
@@ -50,6 +64,11 @@ class Application
         }
 
         http_response_code(404);
+    }
+
+    public function root(): string
+    {
+        return $_SERVER['DOCUMENT_ROOT'] . '/..';
     }
 
     private function dispatch(Route $route, Request $request): void

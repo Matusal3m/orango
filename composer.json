@@ -1,17 +1,22 @@
 {
-    "name": "matusalem/my-place",
-    "type": "project",
-    "autoload": {
-        "psr-4": {
-            "Matusalem\\MyPlace\\": "app/",
-            "Matusalem\\Packages\\": "packages/"
-        }
+  "name": "matusalem/my-place",
+  "type": "project",
+  "autoload": {
+    "psr-4": {
+      "Matusalem\\MyPlace\\": "app/",
+      "Matusalem\\Packages\\": "packages/"
     },
-    "authors": [
-        {
-            "name": "Matusal3m",
-            "email": "matusalem.dev@gmail.com"
-        }
-    ],
-    "require": {}
+    "files": [
+      "packages/helpers.php"
+    ]
+  },
+  "authors": [
+    {
+      "name": "Matusal3m",
+      "email": "matusalem.dev@gmail.com"
+    }
+  ],
+  "require": {
+    "league/plates": "^3.6"
+  }
 }
