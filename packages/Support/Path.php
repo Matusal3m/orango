@@ -37,5 +37,73 @@ class Path
     {
         return $this->value;
     }
+
+    public function exists(): bool
+    {
+        return file_exists($this->value);
+    }
+
+    public function concat(string| Path $segment): static
+    {
+        return new static(rtrim($this->value, '/') . '/' . ltrim($segment, '/'));
+    }
+
+    public function normalized(): static
+    {
+        return new static($this->normalize($this->value));
+    }
+
+    private function normalize(string $path): string
+    {
+        if ($path === '') {
+            return '';
+        }
+
+        $path = $this->normalizeSeparators($path);
+        $path = $this->removeDuplicateSlashes($path);
+
+        return $this->resolveSegments($path);
+    }
+
+    private function normalizeSeparators(string $path): string
+    {
+        return str_replace('\\', '/', $path);
+    }
+
+    private function removeDuplicateSlashes(string $path): string
+    {
+        return preg_replace('#/+#', '/', $path);
+    }
+
+    private function resolveSegments(string $path): string
+    {
+        $isAbsolute = str_starts_with($path, '/');
+
+        $segments = explode('/', $path);
+        $resolved = [];
+
+        foreach ($segments as $segment) {
+            if ($segment === '' || $segment === '.') {
+                continue;
+            }
+
+            if ($segment === '..') {
+                if (!empty($resolved)) {
+                    array_pop($resolved);
+                }
+                continue;
+            }
+
+            $resolved[] = $segment;
+        }
+
+        $normalized = implode('/', $resolved);
+
+        if ($isAbsolute) {
+            $normalized = '/' . $normalized;
+        }
+
+        return $normalized === '' ? ($isAbsolute ? '/' : '.') : $normalized;
+    }
 }
 
