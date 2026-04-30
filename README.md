@@ -68,13 +68,13 @@ The flow is straightforward:
 ### Using Compose
 
 ```bash
-composer create-project matusalem/orango your-project
+composer create-project matusal3m/orango your-project
 ```
 
 ### Clone template manually
 
 ```bash
-git clone https://github.com/matusalem/orango.git your-project
+git clone https://github.com/matusal3m/orango.git your-project
 cd your-project
 composer install
 ```
