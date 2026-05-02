@@ -65,13 +65,7 @@ The flow is straightforward:
 
 # Installation
 
-### Using Compose
-
-```bash
-composer create-project matusal3m/orango your-project
-```
-
-### Clone template manually
+### Clone template
 
 ```bash
 git clone https://github.com/matusal3m/orango.git your-project
