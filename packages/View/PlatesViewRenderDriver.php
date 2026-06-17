@@ -46,4 +46,3 @@ class PlatesViewRenderDriver implements ViewRenderDriver
         return null;
     }
 }
-

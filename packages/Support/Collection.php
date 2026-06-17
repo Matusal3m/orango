@@ -16,7 +16,7 @@ class Collection
      *
      * @var array<mixed, T>
      */
-    private array $items = [];
+    protected array $items = [];
 
     /**
      * Constructor
@@ -191,11 +191,11 @@ class Collection
      * Filter items using callback
      *
      * @param callable(T): bool $callback
-     * @return Collection<T>
+     * @return static
      */
     public function filter(callable $callback): Collection
     {
-        return new static(array_filter($this->items, $callback));
+        return new self(array_filter($this->items, $callback));
     }
 
     /**
@@ -207,11 +207,13 @@ class Collection
      */
     public function map(callable $callback): Collection
     {
-        return new static(array_map($callback, $this->items));
+        return new self(array_map($callback, $this->items));
     }
 
     /**
-     * Iterate over items without modifying them
+     * Iterate over items without modifying them.
+     *
+     * Stops when the callback returs false.
      *
      * @param callable(T, mixed): void $callback
      * @return $this
@@ -219,11 +221,33 @@ class Collection
     public function walk(callable $callback): self
     {
         foreach ($this->items as $key => $item) {
-            $callback($item, $key);
+            if ($callback($item, $key) === false) {
+                break;
+            };
         }
 
         return $this;
     }
+
+    /**
+     * Iterate over items searching for a valid item based on the callback return.
+     * Returns when the callback result is true, otherwise null is returned.
+     * Stops iterating when the item is finded.
+     *
+     * @param callable(T, mixed): bool $callback
+     * @return T|null
+     */
+    public function find(callable $callback): mixed
+    {
+        foreach ($this->items as $key => $item) {
+            $value = $callback($item, $key);
+
+            if ($value === true) return $item;
+        }
+
+        return null;
+    }
+
     /**
      * Check if collection is empty
      */
@@ -242,5 +266,9 @@ class Collection
         $this->items = [];
         return $this;
     }
-}
 
+    public function slice(int $offset, ?int $length = null): self
+    {
+        return new static(array_slice($this->items, $offset, $length, true));
+    }
+}

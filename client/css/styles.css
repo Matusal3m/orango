@@ -1,0 +1,6 @@
+@import 'tailwindcss' source(none);
+@source "../views";
+@source "../../packages/Writer";
+@plugin "daisyui" {
+    themes: all;
+};

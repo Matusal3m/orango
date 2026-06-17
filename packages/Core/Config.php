@@ -44,7 +44,9 @@ class Config
         if ($this->hasLoadedConfigs) return;
 
         $config = $this->loadConfigs($this->configRoot);
+
         $this->configCache = $config;
+
+        $this->hasLoadedConfigs = true;
     }
 }
-

@@ -10,14 +10,13 @@ class Application
 {
     private static bool $initialized = false;
 
-    private static bool $handled = false;
+    public private(set) ?Request $request = null;
 
     private function __construct() {}
 
     public static function create(string $web): static
     {
-        if (self::$initialized) {
-            throw new \DomainException('Cannot create application twice.');
+        if (self::$initialized) { throw new \DomainException('Cannot create application twice.');
         }
 
         require_once $web;
@@ -29,11 +28,11 @@ class Application
 
     public function handleRequest(Request $request): void
     {
-        if (self::$handled) {
+        if (! is_null($this->request)) {
             throw new \DomainException('Cannot handle multiple requests.');
         }
 
-        self::$handled = true;
+        $this->request = $request;
 
         $routes = Router::routes();
 
@@ -76,7 +75,20 @@ class Application
     {
         $handler = $route->handler;
 
-        $handler->use($request);
+        try {
+            $handler->use($request);
+
+        } catch(\Exception $e) {
+            $json = json_encode([
+                'message' =>  $e->getMessage(),
+                'file'    =>  $e->getFile(),
+                'line'    =>  $e->getLine(),
+                'trace'   =>  $e->getTrace(),
+                'code'    =>  $e->getCode()
+            ]);
+
+            echo $json;
+        }
     }
 
     private function convertToRegex(string $path): string
@@ -103,4 +115,3 @@ class Application
         return $params;
     }
 }
-

@@ -1,0 +1,20 @@
+{
+    "scripts": {
+        "watch:js": "esbuild client/js/*.js --bundle --sourcemap --outdir=./public/assets/js --outbase=client/js --watch",
+        "build:js": "esbuild client/js/**/*.js --bundle --minify --outdir=./public/assets/js",
+        "watch:css": "npx @tailwindcss/cli -i client/css/styles.css -o public/assets/css/styles.css --watch",
+        "build:css": "npx @tailwindcss/cli -i client/css/styles.css -o public/assets/css/styles.css --minify",
+        "watch": "concurrently -n CSS,JS -c blue,green \"npm run watch:css\" \"npm run watch:js\"",
+        "build": "npm run build:css && npm run build:js"
+    },
+    "dependencies": {
+        "alpinejs": "^3.15.12"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.0",
+        "concurrently": "^9.2.1",
+        "daisyui": "^5.5.19",
+        "esbuild": "0.28.0",
+        "tailwindcss": "^4.3.0"
+    }
+}
